@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SFP Dashboard: Derivatives in Agro Product Technology</title>
+    <!-- Tailwind CSS for sleek styling -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Chart.js Library for dynamic animations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800 min-h-screen">
+
+    <!-- Top Banner Navigation -->
+    <header class="bg-emerald-800 text-white shadow-md py-4 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div>
+                <h1 class="text-2xl font-bold tracking-tight">SFP: Agro Product Technology Application</h1>
+                <p class="text-emerald-200 text-xs mt-0.5">Bioscience Mathematical Modeling Module • Year 2026</p>
+            </div>
+            <div class="bg-emerald-700 px-4 py-1.5 rounded-full border border-emerald-600 text-sm font-medium">
+                📍 Universiti Putra Malaysia & MARDI Reference Framework
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Left Side: Problem Statement and Formula Reference -->
+        <section class="lg:col-span-1 space-y-6">
+            
+            <!-- Context Box -->
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+                <span class="bg-amber-100 text-amber-800 text-xs font-semibold px-2.5 py-1 rounded-md uppercase tracking-wider">
+                    Crop Growth Scenario
+                </span>
+                <h2 class="text-xl font-bold text-gray-900 mt-2 mb-3">MD2 Pineapple Biomass Accumulation</h2>
+                <p class="text-sm text-gray-600 leading-relaxed">
+                    In precision agronomy, identifying the exact timing of peak vegetative growth is vital. For the **MD2 hybrid pineapple**, applying granular or foliar fertilizers must match the crop's maximum nutrient draw. 
+                </p>
+                <p class="text-sm text-gray-600 leading-relaxed mt-2">
+                    Using calculus allows agro-technologists to move beyond static totals and determine the exact <strong>rate of metabolic change</strong> at any given day in the crop life-cycle.
+                </p>
+            </div>
+
+            <!-- Mathematical Modeling Equations -->
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100 space-y-4">
+                <h3 class="text-sm font-semibold uppercase tracking-wider text-gray-500">Mathematical Framework</h3>
+                
+                <!-- Primary Equation -->
+                <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-100">
+                    <div class="text-xs font-bold text-emerald-800 mb-1">Biomass Accumulation Function: $f(x)$</div>
+                    <div class="text-base font-mono text-center py-2 text-gray-900 bg-white rounded border border-emerald-100 shadow-inner">
+                        f(x) = L / (1 + e<sup>-k(x - x₀)</sup>)
+                    </div>
+                    <p class="text-[11px] text-emerald-700 mt-1.5">Calculates total wet plant mass in grams at month $x$.</p>
+                </div>
+
+                <!-- Derivative Equation -->
+                <div class="p-3 bg-blue-50 rounded-lg border border-blue-100">
+                    <div class="text-xs font-bold text-blue-800 mb-1">First Derivative (Absolute Growth Rate): $f'(x)$</div>
+                    <div class="text-base font-mono text-center py-2 text-gray-900 bg-white rounded border border-blue-100 shadow-inner">
+                        f'(x) = [L · k · e<sup>-k(x - x₀)</sup>] / (1 + e<sup>-k(x - x₀)</sup>)<sup>2</sup>
+                    </div>
+                    <p class="text-[11px] text-blue-700 mt-1.5">Calculates the rate of biomass production in grams/month at month $x$.</p>
+                </div>
+
+                <!-- Parameters Table -->
+                <div class="text-xs text-gray-500 border-t pt-3">
+                    <span class="font-semibold block mb-1">Agronomic Model Parameters:</span>
+                    <ul class="list-disc pl-4 space-y-1">
+                        <li><strong>L (1800g):</strong> Max structural plant capacity before hormone forcing.</li>
+                        <li><strong>k (0.55):</strong> Growth scale constant under optimized NPK regimens.</li>
+                        <li><strong>x₀ (Month 6):</strong> Peak inflection point on typical Malaysian mineral soils.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Agronomic References -->
+            <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-100 text-xs space-y-2">
+                <span class="font-bold text-gray-700 block">Baseline Data Sources & Web References:</span>
+                <p class="text-gray-500 italic">
+                    1. Malaysian Pineapple Industry Board (MPIB) agronomic technical specifications for MD2 mineral soil cultivation practices.
+                </p>
+                <p class="text-gray-500 italic">
+                    2. MARDI Research Journal / International Journal of Agriculture and Food Processing (IJAFP) baseline fertilizer response curves.
+                </p>
+            </div>
+        </section>
+
+        <!-- Right Side: Graphic Visualizer Dashboard Area -->
+        <section class="lg:col-span-2 space-y-6">
+            
+            <!-- Main Chart Container -->
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 pb-2 border-b border-gray-100 gap-2">
+                    <div>
+                        <h2 class="text-lg font-bold text-gray-900">Interactive Growth Profile</h2>
+                        <p class="text-xs text-gray-500">Click anywhere directly along the line plot to execute instant derivative analysis.</p>
+                    </div>
+                    <span class="text-xs bg-gray-100 text-gray-600 font-medium px-2.5 py-1 rounded">
+                        Interactive Chart.js Core
+                    </span>
+                </div>
+
+                <!-- The Actual Canvas Target -->
+                <div class="relative w-full h-[360px]">
+                    <canvas id="growthChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Dynamic Output Component (Changes on Click) -->
+            <div id="inspectorPanel" class="bg-gradient-to-r from-slate-800 to-slate-900 rounded-xl p-6 text-white shadow-md transition-all duration-300">
+                <div id="placeholderState" class="text-center py-6">
+                    <svg class="mx-auto h-8 w-8 text-slate-400 mb-2 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"></path>
+                    </svg>
+                    <p class="text-sm font-medium text-slate-300">Calculus Inspector Ready</p>
+                    <p class="text-xs text-slate-400 mt-1">Click a point on the line chart above to decode the absolute vegetative derivative rate.</p>
+                </div>
+
+                <div id="activeState" class="hidden grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                    <div class="space-y-1">
+                        <span class="text-emerald-400 text-xs font-bold uppercase tracking-wide">Inspected Coordinates</span>
+                        <div class="text-2xl font-bold" id="outMonth">Month 3.5</div>
+                        <p class="text-xs text-slate-400" id="outMass">Total Structural Mass: 450.2g</p>
+                    </div>
+                    <div class="p-3 bg-slate-700/50 rounded-lg border border-slate-700">
+                        <span class="text-blue-400 text-xs font-bold uppercase tracking-wide block mb-1">Instantaneous Derivative f'(x)</span>
+                        <div class="text-xl font-mono font-bold text-white" id="outRate">42.50 g/month</div>
+                        <p class="text-[11px] text-slate-300 mt-0.5" id="outDaily">≈ 1.42 grams of new tissue per day</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="text-amber-400 text-xs font-bold uppercase tracking-wide block">Layman Translation</span>
+                        <p class="text-xs text-slate-200 leading-relaxed" id="outTranslation">
+                            Loading calculations...
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- JavaScript Logic Layer -->
+    <script>
+        // Model constants mapping to real-world MD2 parameters on Malaysian mineral soil matrices
+        const L = 1800;   // Maximum asymptotic vegetative weight (grams)
+        const k = 0.55;   // Growth intensity variable
+        const x0 = 6.0;   // Symmetric center point of inflection (Months)
+
+        // Logistic Equation: f(x)
+        function f(x) {
+            return L / (1 + Math.exp(-k * (x - x0)));
+        }
+
+        // First Derivative Equation: f'(x)
+        function f_prime(x) {
+            const expTerm = Math.exp(-k * (x - x0));
+            const numerator = L * k * expTerm;
+            const denominator = Math.pow(1 + expTerm, 2);
+            return numerator / denominator;
+        }
+
+        // Generate synthetic historical coordinate sequence across a 12-month period
+        const dataPoints = [];
+        const labelMonths = [];
+        // Loop every 0.5 months to populate a high-fidelity visual grid
+        for (let m = 0; m <= 12; m += 0.5) {
+            labelMonths.push("M" + m.toFixed(1));
+            dataPoints.push({ x: m, y: Math.round(f(m)) });
+        }
+
+        // Instantiate Chart.js layout structure
+        const ctx = document.getElementById('growthChart').getContext('2d');
+        const growthChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labelMonths,
+                datasets: [{
+                    label: 'MD2 Pineapple Vegetative Biomass f(x)',
+                    data: dataPoints.map(p => p.y),
+                    borderColor: '#10b981', // Emerald green line
+                    borderWidth: 3,
+                    backgroundColor: 'rgba(16, 185, 129, 0.05)',
+                    fill: true,
+                    tension: 0.3, // Soft biological curvature look
+                    pointBackgroundColor: '#047857',
+                    pointHoverRadius: 8,
+                    pointHoverBackgroundColor: '#3b82f6' // Shift point to blue when hovering
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: { font: { weight: '600' } }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return `Biomass: ${context.raw} grams`;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Time After Planting (Months)', font: { weight: 'bold' } }
+                    },
+                    y: {
+                        title: { display: true, text: 'Total Plant Wet Mass (Grams)', font: { weight: 'bold' } },
+                        suggestedMax: 2000
+                    }
+                },
+                // Capture mouse clicks anywhere on the active chart grid area
+                onClick: (e) => {
+                    const points = growthChart.getElementsAtEventForMode(e, 'nearest', { intersect: false }, true);
+                    if (points.length > 0) {
+                        const index = points[0].index;
+                        const selectedMonth = index * 0.5; // Since iteration step value is 0.5
+                        
+                        executeDerivativeAnalysis(selectedMonth);
+                    }
+                }
+            }
+        });
+
+        // Compute calculus details and push onto the document node tree
+        function executeDerivativeAnalysis(month) {
+            const currentWeight = f(month);
+            const ratePerMonth = f_prime(month);
+            const ratePerDay = ratePerMonth / 30.4; // Average monthly scale reduction factor
+
+            // Toggle active interface view states within CSS framework
+            document.getElementById('placeholderState').classList.add('hidden');
+            document.getElementById('activeState').classList.remove('hidden');
+
+            // Populate output elements
+            document.getElementById('outMonth').innerText = `Month ${month.toFixed(1)}`;
+            document.getElementById('outMass').innerText = `Total Structural Mass: ${Math.round(currentWeight)}g`;
+            document.getElementById('outRate').innerText = `${ratePerMonth.toFixed(2)} g/month`;
+            document.getElementById('outDaily').innerText = `≈ ${ratePerDay.toFixed(2)} grams of new tissue / day`;
+
+            // Layman agricultural interpretation engine based on standard vegetative development zones
+            let translationText = "";
+            if (month < 3.0) {
+                translationText = "The crop is in its early root establishment phase. Metabolic growth acceleration is minimal as cell division focuses below ground level.";
+            } else if (month >= 3.0 && month < 5.0) {
+                translationText = "Growth speed is ramping up significantly! The leaf canopy structure expands quickly, pulling heavily on environmental nitrogen.";
+            } else if (month >= 5.0 && month <= 7.0) {
+                translationText = "CRITICAL WINDOW: The derivative is at its maximum absolute velocity. This point represents the highest nutrient efficiency phase for fertilizer applications.";
+            } else if (month > 7.0 && month < 10.0) {
+                translationText = "Total mass continues increasing, but the *rate of growth change* begins to drop. Energy allocation starts switching toward core structural strengthening.";
+            } else {
+                translationText = "The derivative is leveling off toward zero. Plant has reached maximum vegetative density and is fully primed for agricultural chemical flower forcing.";
+            }
+
+            document.getElementById('outTranslation').innerText = translationText;
+        }
+    </script>
+</body>
+</html>
